@@ -1,0 +1,42 @@
+{
+  "version": "4.5.9",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "HS-0.6297781467437744-2414",
+      "points": [
+        [
+          2331.0,
+          850.0
+        ],
+        [
+          2380.0,
+          900.0
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "DM-0.824379563331604-2606",
+      "points": [
+        [
+          2328.0,
+          1205.0
+        ],
+        [
+          2378.0,
+          1257.0
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "S00011_C02_P289_L0_PI84_G1_M1_20230307173832013.jpg",
+  "imageData": null,
+  "imageHeight": 2048,
+  "imageWidth": 2448
+}

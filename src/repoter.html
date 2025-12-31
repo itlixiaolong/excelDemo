@@ -1,0 +1,1914 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Export</title>
+    <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+    <script src="http://apps.bdimg.com/libs/jquery/2.1.1/jquery.min.js"></script>
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/themes/default/style.min.css" /> -->
+    <link rel="stylesheet" href="https://cdn.staticfile.org/jstree/3.3.15/themes/default/style.min.css">
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script> -->
+    <script src="https://cdn.staticfile.org/jstree/3.3.15/jstree.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@1.13.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/FileSaver.js/2.0.5/FileSaver.js"></script>
+    <style>
+        #app {
+            margin: 35px auto 0;
+            width: 100%;
+            max-width: 1600px;
+            border: 1px solid;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .Tablecontents {
+            /* border-bottom: 1px solid; */
+            /* display: flex; */
+            width: 19%;
+            align-items: center;
+            /* margin-top: 64px; */
+        }
+
+
+        #images {
+            min-height: 50px;
+            max-height: 75vh;
+            overflow-y: auto;
+            margin: 37px 5px;
+        }
+
+        .tree_box {
+            /* min-height: 50px;
+            max-height: 75vh;
+            overflow-y: auto;
+            overflow-x: hidden; */
+            /* width: auto; */
+        }
+
+        .image_list #images>div {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid;
+            padding-bottom: 21px;
+            padding-left: 52px;
+        }
+
+        .image_list #images>div:last-child {
+            border-bottom: none;
+        }
+
+        .image_list #images>div img {
+            width: 90%;
+            max-width: 700px;
+            min-width: 100px;
+            height: 380px;
+
+        }
+
+        .image_list #images>div>div:nth-child(2) {
+            width: 32%;
+            text-align: center;
+            font-size: 18px;
+            line-height: 54px;
+        }
+
+        .result_box {
+            width: 19%;
+            text-align: center;
+            margin: auto;
+            font-size: 24px;
+
+        }
+
+        .image_list #images>div>input {
+            font-size: 18px;
+            margin-left: 10px;
+        }
+
+        .image_list #images>div .radio_box,
+        #row div:nth-child(4) {
+            flex: 1;
+            margin-left: 8px;
+            font-size: 18px;
+
+            /* border-left: 1px solid; */
+            /* padding-left: 46px; */
+            line-height: 54px;
+            /* text-align: center; */
+        }
+
+        .image_list #images>div .picturevalue_box,
+        #row div:nth-child(3) {
+            flex: 1;
+            margin-left: 8px;
+            font-size: 18px;
+
+            /* border-left: 1px solid; */
+            /* padding-left: 46px; */
+            line-height: 54px;
+            /* text-align: center; */
+        }
+
+        .image_list #img_box {
+            width: 57%;
+        }
+
+        .image_list .img_name {
+            display: block;
+            word-break: break-all;
+        }
+
+        .export_box {
+
+            display: flex;
+            flex-direction: row-reverse;
+        }
+
+        #file_input {
+            margin-bottom: 30px;
+        }
+
+        .export_box button {
+            margin: 20px;
+            width: 90px;
+            height: 34px;
+        }
+
+        #input_label {
+            display: inline-block;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            border-radius: 2px;
+            border: 1px solid;
+            margin: 20px;
+            width: 80px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .no_number,
+        #row div:nth-child(1) {
+            /* width: 16%; */
+            width: 19%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            text-align: center;
+
+        }
+
+        #row {
+            display: flex;
+            /* background: lightgray; */
+            border-bottom: 1px solid;
+        }
+
+        #row>div:nth-child(2) {
+            width: 38%;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1000;
+        }
+
+        #row div:nth-child(3) {
+            width: 19%;
+            font-size: 18px;
+            line-height: 54px;
+            margin-left: 73px;
+        }
+
+        #row div:nth-child(4) {
+            width: 19%;
+            font-size: 18px;
+            line-height: 54px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 395px;
+        }
+
+        img {
+            max-width: 60%;
+            height: auto;
+        }
+
+        #image-modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+
+        #image-modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            padding-top: 25px;
+        }
+
+        #image-modal-content canvas {
+            width: 100%;
+            height: auto;
+        }
+
+        #image-modal-content img {
+            width: 50%;
+            height: auto;
+        }
+
+        #true-content-modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* height: 100%; */
+            height: 100vh;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        #true-modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            padding-top: 25px;
+        }
+
+        #true-modal-content .content_box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        #true-modal-content .content_box>div {
+            margin: 10px 267px;
+        }
+
+
+        .jstree-node {
+            position: relative;
+            z-index: 99;
+        }
+
+        #jstree_div {
+            /* width: 16%;
+            position: absolute;
+            z-index: 1000; */
+        }
+
+        .jstree-anchor {
+            width: 80%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .jstree-anchor:hover {
+            overflow: visible;
+            /* white-space: normal; */
+            min-width: 80%;
+            width: auto;
+            z-index: 99;
+            position: relative;
+            background-color: white;
+            box-shadow: 0px 0px 5px gray;
+        }
+
+
+        @media screen and (min-width: 320px) {
+            #app {
+                width: 80%;
+            }
+        }
+
+        @media screen and (min-width: 1900px) {
+            #app {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body style="min-width: 1400px;">
+    <p id="info" style="text-align: center;"></p>
+
+    <div id="app">
+
+        <div style="width: 100%;">
+            <div style=" display: flex; align-items: center; justify-content: space-between;">
+                <div style="display:flex; margin-left: 295px;">
+                    <div>
+                        <label for="file_input" id="input_label">
+                            导入
+                        </label>
+                        <span id="file_number"></span>
+                        <input style="margin: 30px;display: none;" type="file" id="file_input" webkitdirectory directory
+                            multiple onchange="handleUpload(event)" onabort="onCancelUpload()">
+                    </div>
+                    <div class="export_box">
+                        <button onclick="handleExport()">导出</button>
+
+                    </div>
+                    <div class="export_box">
+                        <button onclick="handleSave()">保存</button>
+                    </div>
+                    <div class="export_box">
+                        <button>FACA报告</button>
+                    </div>
+                </div>
+
+                <div style="position:relative;margin-right:24px">
+                    <input oninput="searchpicturename()" style="height: 25px;width:300px" type="text" value=""
+                        id="searchvalue" placeholder="请输入搜索内容">
+                    <?xml version="1.0" standalone="no"?>
+                    <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+                    <svg style="position:absolute;right:4px;top:5px" t="1678952768482" class="icon"
+                        viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2769"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" width="20" height="20">
+                        <path d="M966.436571 903.460571L669.622857 606.646857c46.08-59.538286 70.948571-132.388571 70.948572-208.969143a340.845714 
+                     340.845714 0 0 0-100.425143-242.395428A340.333714 340.333714 0 0 0 397.677714 54.857143a340.845714 340.845714 0 0 0-242.395428 
+                     100.425143A340.114286 340.114286 0 0 0 54.857143 397.677714c0 91.574857 35.84 177.737143 100.425143 242.468572a340.114286 
+                     340.114286 0 0 0 242.395428 100.425143 340.114286 340.114286 0 0 0 208.822857-70.875429l296.813715 296.667429c3.657143 
+                     3.657143 9.581714 3.657143 13.238857 0l49.810286-49.737143a9.362286 9.362286 0 0 0 0-13.165715z 
+                     m-387.657142-324.754285a254.610286 254.610286 0 0 1-181.101715 75.044571 254.610286 254.610286 0 0 1-181.028571-75.044571 
+                     254.610286 254.610286 0 0 1-74.971429-180.955429c0-68.388571 26.697143-132.754286 74.971429-181.028571a254.610286 
+                     254.610286 0 0 1 181.028571-75.044572c68.388571 0 132.754286 26.550857 181.028572 74.971429a254.610286 
+                     254.610286 0 0 1 75.044571 181.028571c0 68.388571-26.697143 132.754286-75.044571 181.028572z"
+                            fill="#2c2c2c" fill-opacity=".65" p-id="2770"></path>
+
+                    </svg></input>
+                    <span style="position:absolute;left:-1px;top:38px" id="search"></span>
+                </div>
+            </div>
+
+
+
+            <div class="image_list">
+                <div id="row">
+                    <div> <span style="font-weight:600;">目录</span></div>
+                    <!-- <div> <span style="font-weight:600;">序号</span></div> -->
+                    <div> <span style="font-weight:600;">图片</span></div>
+
+
+                    <div>
+                        <!-- 筛选检测结果 -->
+                        <span style="font-weight:600;">图片真值</span>
+
+                        <!-- <input type="radio" name="result" id="result_ng" onclick="onResultChange(event)">
+                        <label for="result_ng" style="position: relative; top: -1px;">
+                            ng
+                            <span style="font-weight:600;">NG</span>
+                        </label>
+                        <input type="radio" name="result" id="result_ok" onclick="onResultChange(event)">
+                        <label for="result_ok" style="position: relative; top: -1px;">
+                            ok
+                            <span style="font-weight:600;">OK</span>
+                        </label> -->
+                    </div>
+                    <div><span style="font-weight:600;margin-left: 12%;">归因分析</span></div>
+
+                </div>
+                <div style="display:flex;justify-content: space-between;" class="table_content_box">
+                    <div style="width: 20%;border-right: 1px solid;" class="tree_box">
+
+                        <div id="jstree_div">
+
+                        </div>
+                    </div>
+
+                    <div style="width: 80%;" id="images">
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+        </div>
+        <!-- 大图弹窗 -->
+        <div id="image-modal">
+            <div id="image-modal-content">
+            </div>
+        </div>
+        <!-- 初始选择图片真值弹窗 -->
+        <div id="true-content-modal">
+            <div id="true-modal-content">
+                <div class="content_box"
+                    style="position: absolute; left: 50%; top: 30%; width: 600px; height: 200px; background-color: #fff; transform: translate(-50%, -50%);">
+                    <div>
+                        <input type="radio" name="truthDefault" id="truthDefault-0"
+                            onchange="onDefaultTruthChange(event)">
+                        <label for="truthDefault-0">NG</label>
+                    </div>
+                    <div>
+                        <input type="radio" name="truthDefault" id="truthDefault-1"
+                            onchange="onDefaultTruthChange(event)">
+                        <label for="truthDefault-1">OK</label>
+                    </div>
+                    <div>
+                        <input type="radio" name="truthDefault" id="truthDefault-2"
+                            onchange="onDefaultTruthChange(event)">
+                        <label for="truthDefault-2">未知</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>
+<script src="./1.js">
+
+</script>
+<script type="text/javascript">
+    const imageModal = document.querySelector('#image-modal');
+    const modalCenter = document.querySelector('#image-modal-content');
+    const fileUpload = document.querySelector('#file_input');
+    const trueContentModal = document.querySelector('#true-content-modal');
+
+    let imageList = {};
+    // 图片base64列表
+    let images = [];
+    // 图片文件列表
+    let imageFileList = [];
+    // 过滤图片文件
+    const imgReg = /(.jp[e]?g|.png)$/m;
+    // 过滤json文件
+    const jsonReg = /(.json)$/m;
+    // json文件列表
+    let jsonFileList = []
+    // canvasDom 列表
+    let canvasDomList = [];
+    // 蒙版不关闭
+    let markFlag = false;
+    // OK文件列表
+    let imageOkFilesList = {};
+    // NG文件列表
+    let imageNgFilesList = {};
+    // 当前筛选状态
+    let filterType = 'all';
+    // 默认图片真值选中
+    let truthDefaultValue = '';
+    // 保存json
+    let dataList = [];
+
+    const picturevalue = [
+        {
+            value: 'NG',
+            label: 'NG'
+        }, {
+            value: 'OK',
+            label: 'OK'
+        }, {
+            value: '未知',
+            label: '未知'
+        }
+    ]
+
+    // 图片真值为ok
+    const imgRadioOption = [
+        {
+            value: '允收缺陷',
+            label: '允收缺陷',
+        },
+        {
+            value: 'NG缺陷',
+            label: 'NG缺陷'
+        },
+        {
+            value: '脏污、异物',
+            label: '脏污、异物'
+        },
+        {
+            value: '不在检测范围',
+            label: '不在检测范围'
+        },
+        {
+            value: '实物不明显',
+            label: '实物不明显'
+        },
+        {
+            value: '其它',
+            label: '其它'
+        },
+    ];
+
+    // 图片为真值为ng
+
+    const ngRadioOption = [
+        {
+            value: '后处理问题',
+            label: '后处理问题',
+        },
+        {
+            value: '成像不可见',
+            label: '成像不可见'
+        },
+        {
+            value: '算法效果问题',
+            label: '算法效果问题'
+        },
+        {
+            value: '其它',
+            label: '其它'
+        },
+    ];
+
+    const resultSelectOption = [
+        {
+            value: '面积',
+            label: '面积'
+        },
+        {
+            value: '长度',
+            label: '长度'
+        },
+        {
+            value: '对比度',
+            label: '对比度'
+        },
+        {
+            value: '数量',
+            label: '数量'
+        },
+        {
+            value: '深度',
+            label: '深度'
+        },
+        {
+            value: '其它',
+            label: '其它'
+        },
+    ];
+
+    $(function () {
+        // 初始 存储数据
+        if (!localStorage.getItem('reportssData')) {
+            localStorage.setItem('reportssData', JSON.stringify({}))
+        }
+    });
+
+
+    // 搜索
+    function searchpicturename() {
+        let inputText = document.getElementById('searchvalue')
+        let newList = {};
+        for (let i in imageList) {
+            if (i.includes(inputText.value)) {
+                newList[i] = imageList[i]
+            }
+        }
+        renderImages(newList, inputText.value);
+        const searchname = document.querySelector('#search')
+        searchname.innerHTML = `已搜索${Object.values(newList).length || 0}张图片`
+    }
+
+    // 图片真值OK or　NG or 其它 选项 单选框事件
+    function onPictureradioChange(e) {
+        const radioId = e.target.id;
+        const radioBoxNG = document.querySelector(`#divNG-${radioId.split('-')[1]}`);
+        const radioBoxOK = document.querySelector(`#divOK-${radioId.split('-')[1]}`);
+        const unknownBox = document.querySelector(`#divUnknow-${radioId.split('-')[1]}`);
+
+        let keys = Object.keys(imageList)[radioId.split('-')[1]];
+
+        let newData = JSON.parse(localStorage.getItem('reportssData'));
+
+        if (newData[keys]) {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ...newData[keys],
+                    truth: radioId.split('-')[2],
+                    ascribeOK: '',
+                    ascribeNG: '',
+                }
+            }))
+        } else {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    truth: radioId.split('-')[2],
+                    ascribeOK: '',
+                    ascribeNG: '',
+                }
+            }));
+
+            // 清空OK or NG 值
+            // if (true) {
+            //     const inputBox = document.querySelector(`#input-${radioId.split('-')[1]}-${imgRadioOption.length - 1}`);
+            //     const selectBox = document.querySelector(`#result-${radioId.split('-')[1]}-0`)
+            //     const resultInputBox = document.querySelector(`#input-${radioId.split('-')[1]}-0`);
+            //     const brBox = document.querySelector(`.input-${radioId.split('-')[1]}-0`);
+
+            //     brBox?.parentNode?.removeChild(brBox);
+            //     selectBox?.parentNode?.removeChild(selectBox);
+            //     inputBox?.parentNode?.removeChild(inputBox);
+            //     resultInputBox?.parentNode?.removeChild(resultInputBox);
+            // }
+
+            // if (true) {
+            //     const radioId = e.target.id;
+            //     const inputBox = document.querySelector(`#inputNG-${radioId.split('-')[1]}-${ngRadioOption.length - 1}`);
+            //     const selectBox = document.querySelector(`#resultNG-${radioId.split('-')[1]}-0`)
+            //     const resultInputBox = document.querySelector(`#inputNG-${radioId.split('-')[1]}-0`);
+            //     const brBox = document.querySelector(`.input-${radioId.split('-')[1]}-0`);
+
+            //     brBox?.parentNode?.removeChild(brBox);
+            //     selectBox?.parentNode?.removeChild(selectBox);
+            //     inputBox?.parentNode?.removeChild(inputBox);
+            //     resultInputBox?.parentNode?.removeChild(resultInputBox);
+
+            // }
+        }
+
+        if (radioId.split('-')[2] == 1) {
+            // OK
+            radioBoxOK.style.display = 'block';
+            radioBoxNG.style.display = 'none';
+            unknownBox.style.display = 'none';
+        } else if (radioId.split('-')[2] == 0) {
+            // NG
+            radioBoxNG.style.display = 'block';
+            radioBoxOK.style.display = 'none';
+            unknownBox.style.display = 'none';
+        } else {
+            // 未知
+            unknownBox.style.display = 'block';
+            radioBoxNG.style.display = 'none';
+            radioBoxOK.style.display = 'none';
+        }
+    }
+
+    // OK单选框事件
+    function onRadioChange(e) {
+        const radioId = e.target.id;
+
+        const inputBox = document.querySelector(`#input-${radioId.split('-')[1]}-${imgRadioOption.length - 1}`);
+        const selectBox = document.querySelector(`#result-${radioId.split('-')[1]}-0`)
+        const resultInputBox = document.querySelector(`#input-${radioId.split('-')[1]}-0`);
+        const brBox = document.querySelector(`.input-${radioId.split('-')[1]}-0`);
+
+        brBox?.parentNode?.removeChild(brBox);
+        selectBox?.parentNode?.removeChild(selectBox);
+        inputBox?.parentNode?.removeChild(inputBox);
+        resultInputBox?.parentNode?.removeChild(resultInputBox);
+
+        let keys = Object.keys(imageList)[radioId.split('-')[1]];
+
+        let newData = JSON.parse(localStorage.getItem('reportssData'));
+
+        if (newData[keys]) {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ...newData[keys],
+                    truth: 1,
+                    ascribeOK: radioId.split('-')[2]
+                }
+            }))
+        } else {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    truth: 1,
+                    ascribeOK: radioId.split('-')[2]
+                }
+            }))
+        }
+
+        if (e.target.value === '允收缺陷') {
+            const radioBox = document.querySelector(`#${radioId}`).parentNode;
+            const selectBox = document.createElement('select');
+            selectBox.id = `result-${radioId.split('radioOK-')[1]}`;
+            selectBox.onchange = (event) => onResultSelectChange(event, radioId);
+            resultSelectOption.forEach(item => {
+                selectBox.options.add(new Option(item.label, item.value))
+            });
+            selectBox.style.width = '100px';
+            selectBox.style.height = '20px';
+            selectBox.style.marginLeft = '10px';
+            radioBox.appendChild(selectBox);
+
+            return;
+        }
+        if (e.target.value === '其它') {
+            const radioBox = document.querySelector(`#${radioId}`).parentNode;
+            const inputBox = document.createElement('input');
+            inputBox.id = `inputOK-${radioId.split('radioOK-')[1]}`;
+            inputBox.oninput = onOtherOKChange;
+            radioBox.appendChild(inputBox);
+
+            return;
+        }
+    }
+
+    // NG单选框事件
+    function onNGRadioChange(e) {
+        const radioId = e.target.id;
+        const inputBox = document.querySelector(`#inputNG-${radioId.split('-')[1]}-${ngRadioOption.length - 1}`);
+        const selectBox = document.querySelector(`#resultNG-${radioId.split('-')[1]}-0`)
+        const resultInputBox = document.querySelector(`#inputNG-${radioId.split('-')[1]}-0`);
+        const brBox = document.querySelector(`.input-${radioId.split('-')[1]}-0`);
+
+        brBox?.parentNode?.removeChild(brBox);
+        selectBox?.parentNode?.removeChild(selectBox);
+        inputBox?.parentNode?.removeChild(inputBox);
+        resultInputBox?.parentNode?.removeChild(resultInputBox);
+
+        let keys = Object.keys(imageList)[radioId.split('-')[1]];
+
+        let newData = JSON.parse(localStorage.getItem('reportssData'));
+        if (newData[keys]) {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ...newData[keys],
+                    truth: 0,
+                    ascribeNG: radioId.split('-')[2]
+                }
+            }))
+        } else {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    truth: 0,
+                    ascribeNG: radioId.split('-')[2]
+                }
+            }))
+        }
+
+        if (e.target.value === '后处理问题') {
+            const radioBox = document.querySelector(`#${radioId}`).parentNode;
+            const selectBox = document.createElement('select');
+            selectBox.id = `resultNG-${radioId.split('radioNG-')[1]}`;
+            selectBox.onchange = (event) => onQuestionSelectChange(event, radioId);
+            resultSelectOption.forEach(item => {
+                selectBox.options.add(new Option(item.label, item.value))
+            });
+            selectBox.style.width = '100px';
+            selectBox.style.height = '20px';
+            selectBox.style.marginLeft = '10px';
+            radioBox.appendChild(selectBox);
+
+            return;
+        }
+        if (e.target.value === '其它') {
+            const radioBox = document.querySelector(`#divNG-${radioId.split('-')[1]}`);
+            const inputBox = document.createElement('input');
+            inputBox.id = `inputNG-${radioId.split('radioNG-')[1]}`;
+            inputBox.oninput = onOtherNGChange;
+            radioBox.appendChild(inputBox);
+
+            return;
+        }
+    }
+
+    // 允收选择框事件
+    function onResultSelectChange(e, id) {
+        const inputBox = document.querySelector(`#input-${id.split('-')[1]}-0`);
+        const brBox = document.querySelector(`.input-${id.split('-')[1]}-0`);
+        inputBox?.parentNode?.removeChild(inputBox);
+        brBox?.parentNode?.removeChild(brBox);
+
+        let keys = Object.keys(imageList)[id.split('-')[1]];
+
+        let newData = JSON.parse(localStorage.getItem('reportssData'));
+        if (newData[keys]) {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ...newData[keys],
+                    acceptableSelect: e.target.value
+                }
+            }))
+        } else {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    acceptableSelect: e.target.value
+                }
+            }))
+        }
+
+        if (e.target.value === '其它') {
+            const brBox = document.createElement('br');
+            brBox.className = `input-${id.split('radioOK-')[1]}`;
+            const radioBox = document.querySelector(`#${id}`).parentNode;
+            const inputBox = document.createElement('input');
+            inputBox.id = `input-${id.split('radioOK-')[1]}`;
+
+            radioBox.appendChild(brBox);
+            radioBox.appendChild(inputBox);
+
+            return;
+        }
+    }
+
+    // 后处理问题选择框
+    function onQuestionSelectChange(e, id) {
+        const inputBox = document.querySelector(`#input-${id.split('-')[1]}-0`);
+        const brBox = document.querySelector(`.input-${id.split('-')[1]}-0`);
+        inputBox?.parentNode?.removeChild(inputBox);
+        brBox?.parentNode?.removeChild(brBox);
+
+        let keys = Object.keys(imageList)[id.split('-')[1]];
+
+        let newData = JSON.parse(localStorage.getItem('reportssData'));
+        if (newData[keys]) {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ...newData[keys],
+                    questionSelect: e.target.value
+                }
+            }))
+        } else {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    questionSelect: e.target.value
+                }
+            }))
+        }
+
+        if (e.target.value === '其它') {
+            const brBox = document.createElement('br');
+            brBox.className = `input-${id.split('radioOK-')[1]}`;
+            const radioBox = document.querySelector(`#${id}`).parentNode;
+            const inputBox = document.createElement('input');
+            inputBox.id = `input-${id.split('radioOK-')[1]}`;
+
+            radioBox.appendChild(brBox);
+            radioBox.appendChild(inputBox);
+
+            return;
+        }
+    }
+
+    // OK 其它 输入框
+    function onOtherOKChange(e) {
+        const inputId = e.target.id;
+
+        let keys = Object.keys(imageList)[inputId.split('-')[1]];
+
+        let newData = JSON.parse(localStorage.getItem('reportssData'));
+
+        if (newData[keys]) {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ...newData[keys],
+                    ascribeOKOther: e.target.value
+                }
+            }))
+        } else {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ascribeOKOther: e.target.value
+                }
+            }))
+        }
+    }
+
+    // NG 其它 输入框
+    function onOtherNGChange(e) {
+        const inputId = e.target.id;
+
+        let keys = Object.keys(imageList)[inputId.split('-')[1]];
+
+        let newData = JSON.parse(localStorage.getItem('reportssData'));
+
+        if (newData[keys]) {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ...newData[keys],
+                    ascribeNGOther: e.target.value
+                }
+            }))
+        } else {
+            localStorage.setItem('reportssData', JSON.stringify({
+                ...newData,
+                [keys]: {
+                    ascribeNGOther: e.target.value
+                }
+            }))
+        }
+    }
+
+    // 点击 OK or NG 筛选
+    // function onResultChange(e) {
+    //     if (filterType === e.target.id) {
+    //         e.target.checked = false;
+    //         filterType = 'all';
+    //         renderImages(imageList)
+    //     } else {
+    //         filterType = e.target.id;
+    //         renderImages(e.target.id === 'result_ng' ? imageNgFilesList : imageOkFilesList);
+    //     }
+    // }
+
+    // 点击图片
+    function onCanvasClick(e) {
+        e.stopPropagation();
+        if (imageModal.style.display === 'block') {
+            return;
+        }
+
+        createCanvas({
+            imgInfo: Object.values(imageList)[e.target.id.split('canvas')[1]],
+            idx: e.target.id.split('canvas')[1],
+        }).then(res => {
+            imageModal.style.display = 'block';
+
+            modalCenter.appendChild(res);
+        });
+    };
+
+    // 初始弹窗中选择图片真值
+    function onDefaultTruthChange(e) {
+        const id = e.target.id;
+        truthDefaultValue = id.split('-')[1];
+
+        renderImages(imageList);
+        const inputElement = document.getElementById("file_input");
+        inputElement.value = "";
+        setTimeout(() => {
+            trueContentModal.style.display = 'none';
+        }, 10)
+    }
+
+    // 背景蒙版
+    function backgroundMask({
+        title = '',
+        visible
+    }) {
+        if (visible && imageModal.style.display !== 'block') {
+            const info = document.createElement('div');
+            info.id = 'info_text';
+            info.innerText = title;
+            info.style.fontSize = '20px';
+            info.style.color = '#fff';
+            info.style.textAlign = 'center';
+            modalCenter.appendChild(info);
+
+            markFlag = true;
+            imageModal.style.display = 'block';
+            return;
+        }
+        const info = document.querySelector('#info_text');
+
+        if (!visible && info) {
+            info.remove();
+            markFlag = false;
+            imageModal.style.display = 'none';
+        }
+    }
+
+    // 创建canvas Dom
+    async function createCanvas({
+        imgInfo,
+        idx = 0
+    }) {
+        const canvasBox = document.createElement('canvas');
+        const canvasPromise = () => new Promise((resolve) => {
+            const canvasDiv = document.createElement('div');
+            canvasDiv.id = `canvas_div_${idx}`;
+            const img = new Image();
+
+            img.src = imgInfo.imgBase;
+
+            img.onload = () => {
+                canvasBox.id = `canvas${idx}`;
+                canvasBox.width = imgInfo?.jsonData?.imageWidth || 300;
+                canvasBox.height = imgInfo?.jsonData?.imageHeight || 300;
+
+                const ctx = canvasBox.getContext('2d');
+                // ctx.drawImage(img, 0, 0, canvasBox.width, canvasBox.height);
+
+                let ratio = Math.min(canvasBox.width / img.width, canvasBox.height / img.height) * 1;
+
+                const width = img.width * ratio;
+                const height = img.height * ratio;
+
+                let x = (canvasBox.width - width) / 2;
+                let y = (canvasBox.height - height) / 2;
+                ctx.drawImage(img, x, y, width, height);
+
+                imgInfo?.jsonData?.shapes?.forEach(shape => {
+                    const tip=shape.label.split('-')[0]
+                    const a=canvasBox.getAttribute('labels')||''
+                    canvasBox.setAttribute('labels',a+','+tip)
+                    const points = shape.points;
+                    if (shape.shape_type === 'rectangle') {
+                        // let x = Math.min(points[0][0], points[1][0]) * ratio;
+                        // let y = Math.min(points[0][1], points[1][1]) * ratio;
+                        let x = Math.min(points[0][0], points[1][0]) * 1 + (canvasBox.width - (img.width * ratio)) / 2;
+                        let y = Math.min(points[0][1], points[1][1]) * 1 + (canvasBox.height - (img.height * ratio)) / 2;
+                        let width = Math.max(points[0][0], points[1][0]) * ratio - x;
+                        let height = Math.max(points[0][1], points[1][1]) * ratio - y;
+                        // 绘制矩形
+                        ctx.strokeStyle = "red";
+                        ctx.strokeRect(x, y, width, height);
+                        // 绘制标签
+                        ctx.font = '24px Arial';
+                        ctx.fillStyle = "red";
+                        ctx.fillText(shape.label, shape.points[0][0] * ratio, shape.points[0][1] * ratio - 10);
+                    } else if (shape.shape_type === 'polygon') {
+                        const points = shape.points;
+                        ctx.beginPath();
+                        ctx.moveTo(points[0][0] * ratio, points[0][1] * ratio);
+                        for (let i = 1; i < points.length; i++) {
+                            ctx.lineTo(points[i][0] * ratio, points[i][1] * ratio);
+                        }
+                        ctx.closePath();
+                        // 绘制多边形
+                        ctx.strokeStyle = "blue";
+                        ctx.stroke();
+                        // 绘制标签
+                        ctx.font = '24px Arial';
+                        ctx.fillStyle = "blue";
+                        ctx.fillText(shape.label, shape.points[0][0] * ratio, shape.points[0][1] * ratio - 10);
+                    }
+                });
+                resolve();
+            };
+        })
+
+        return canvasPromise().then(() => canvasBox);
+    }
+
+    // 取消上传
+    function onCancelUpload() {
+        backgroundMask({
+            title: '导入中...',
+            visible: false
+        });
+    };
+
+    // 将所有的children对象转化为数组
+    function convertChildrenToArray(node) {
+        if (!node.children) return node;
+
+        node.children = Object.values(node.children).map(convertChildrenToArray).reverse();
+
+        return node;
+    }
+
+    // 将文件列表转化为树形格式
+    function buildTree(files) {
+        let tree = {};
+
+        const addNode = (node, path, index, id) => {
+            if (index >= path.length - 1) {
+                node[path[index]] = {
+                    id: id,
+                    text: id,
+                    icon: 'jstree-icon jstree-file'
+                };
+
+            } else {
+                if (!node[path[index]]) {
+                    node[path[index]] = {
+                        id: path.slice(0, index + 1).join('/'),
+                        text: path[index],
+                        icon: 'jstree-icon jstree-folder',
+                        children: {}
+                    };
+                }
+                addNode(node[path[index]].children, path, index + 1, id);
+            }
+        }
+
+        files.forEach(file => {
+            const path = file.webkitRelativePath.split('/');
+            addNode(tree, path, 0, file.name);
+        })
+
+        return Object.values(tree).map(convertChildrenToArray)
+    };
+
+    // 重置数据
+    function onResetData() {
+        const imagesBox = document.querySelector('#images');
+        imagesBox.innerHTML = '';
+        imageList = {};
+        images = [];
+        imageFileList = [];
+        jsonFileList = [];
+        canvasDomList = [];
+        imageOkFilesList = {};
+        imageNgFilesList = {};
+        const searchname = document.querySelector('#search')
+        searchname.innerHTML = ''
+        let inputText = document.getElementById('searchvalue')
+        inputText.value = ''
+        $('#jstree_div').jstree('destroy');
+        $('#jstree_div').innerHeight = '';
+
+        $('#jstree_div').on('select_node.jstree', function (e, data) {
+            let newList = {};
+
+            for (let i in imageList) {
+                if (imageList[i].webkitRelativePath.includes(data.selected[0])) {
+                    newList[i] = imageList[i]
+                }
+            }
+
+            renderImages(newList);
+        });
+
+        // 清空图片真值弹窗
+        const truthDefault0 = document.querySelector('#truthDefault-0');
+        const truthDefault1 = document.querySelector('#truthDefault-1');
+        const truthDefault2 = document.querySelector('#truthDefault-2');
+        truthDefault0.checked = false;
+        truthDefault1.checked = false;
+        truthDefault2.checked = false;
+    };
+
+
+    // 读取文件
+    function handleUpload(e) {
+        if (!e.target.files.length) {
+            return;
+        }
+        onResetData();
+
+        backgroundMask({
+            title: '导入中...',
+            visible: true
+        });
+
+        const file = document.getElementById("file_input").files;
+        const files = Object.values(file);
+
+        console.log(files);
+
+
+        // 加载文件数据到 jsTree 中
+        $('#jstree_div').jstree({
+            core: {
+                data: buildTree(files)
+            }
+        });
+
+        const imgFilesList = files.filter(_file => imgReg.test(_file.name));
+        imageFileList = [...imgFilesList];
+        const jsonFilesList = files.filter(_file => jsonReg.test(_file.name));
+        jsonFileList = [...jsonFilesList];
+
+        const fileNumber = document.querySelector('#file_number');
+        fileNumber.innerHTML = `已上传${imgFilesList.length || 0}张图片`;
+
+
+
+        function base64ToByteArray(base64String) {
+            // const binaryString = atob(base64String);
+            const binaryString = base64String;
+            const byteArray = new Uint8Array(binaryString.length);
+            for (let i = 0; i < binaryString.length; i++) {
+                byteArray[i] = binaryString.charCodeAt(i);
+            }
+            return byteArray;
+        }
+
+        // 获取localStorage的剩余空间大小
+        function getLocalStorageFreeSpace() {
+            var space = 0;
+            for (var key in localStorage) {
+                if (localStorage.hasOwnProperty(key)) {
+                    space += localStorage.getItem(key).length;
+                }
+            }
+            var totalSpace = 1024 * 1024 * 5; // 5 MB
+            return (totalSpace - space);
+        }
+
+        // 显示localStorage的剩余空间大小
+        function showLocalStorageFreeSpace() {
+            var freeSpace = getLocalStorageFreeSpace();
+            var msg = "剩余空间：" + (freeSpace / 1024).toFixed(2) + " KB";
+            console.log(msg);
+        }
+
+        const imgFilesAsync = imgFilesList.map((item) => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(item);
+                reader.onload = function (event) {
+                    const fileContent = event.target.result;
+                    images.push(fileContent);
+                    // showLocalStorageFreeSpace()
+                    // if (localStorage.getItem('byteImg')) {
+                    //     // _images.imgBase.split('data:image/jpeg;base64,')[1]
+                    //     localStorage.setItem('byteImg', JSON.stringify([...JSON.parse(localStorage.getItem('byteImg')), base64ToByteArray(fileContent)]))
+                    // } else {
+                    //     localStorage.setItem('byteImg', JSON.stringify([base64ToByteArray(fileContent)]))
+                    // }
+                    let currentImgeKey = item.name.replace(/\.[^.]+$/, '');
+                    if (imageList[currentImgeKey]) {
+                        imageList[currentImgeKey].imgBase = fileContent;
+                        imageList[currentImgeKey].imgName = item.name;
+                        imageList[currentImgeKey].webkitRelativePath = item.webkitRelativePath;
+                        imageList[currentImgeKey].name = currentImgeKey;
+                    } else {
+                        imageList[currentImgeKey] = {
+                            imgBase: fileContent,
+                            imgName: item.name,
+                            webkitRelativePath: item.webkitRelativePath,
+                            name: currentImgeKey
+                        }
+                    }
+
+                    resolve();
+                }
+
+                reader.onerror = () => {
+                    reject();
+                }
+            })
+        });
+
+        const jsonFilesAsync = jsonFilesList.map(item => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsText(item);
+                reader.onload = function () {
+                    const jsonData = JSON.parse(reader.result);
+
+                    // 此处在imageList增加参数打上标识，记录当前类型是否为ok ng
+                    if (imageList[item.name.replace(/\.[^.]+$/, '')]) {
+                        imageList[item.name.replace(/\.[^.]+$/, '')].jsonData = jsonData;
+                    } else {
+                        imageList[item.name.replace(/\.[^.]+$/, '')] = {
+                            jsonData: jsonData
+                        }
+                    }
+
+                    if (jsonData.shapes?.length) {
+                        imageNgFilesList[item.name.replace(/\.[^.]+$/, '')] = imageList[item.name.replace(/\.[^.]+$/, '')];
+                    } else {
+                        imageOkFilesList[item.name.replace(/\.[^.]+$/, '')] = imageList[item.name.replace(/\.[^.]+$/, '')];
+                    }
+
+                    resolve();
+                }
+                reader.onerror = () => {
+                    reject();
+                }
+            })
+        })
+
+        Promise.all([...imgFilesAsync, ...jsonFilesAsync]).then(() => {
+            dataList = { ...imageList };
+            console.log({
+                a: Object.keys(imageList),
+                b: Object.keys(JSON.parse(localStorage.getItem('reportssData')))
+            })
+            if (localStorage.getItem('reportssData') && Object.keys(imageList).some(item => item === Object.keys(JSON.parse(localStorage.getItem('reportssData')))[0])) {
+                renderImages(imageList);
+                const inputElement = document.getElementById("file_input");
+                inputElement.value = "";
+            } else {
+                // 初始 弹窗 图片真值
+                trueContentModal.style.display = 'block';
+            }
+
+            // renderImages(imageList);
+            // const inputElement = document.getElementById("file_input");
+            // inputElement.value = "";
+
+        }).catch((err) => {
+            console.log(err);
+        })
+    }
+
+    // 插入dom
+    // 增加入参，入参为循环的数组，每次进来时先清空images dom
+    function renderImages(listData, search = '') {
+        const imagesDiv = document.getElementById('images');
+        imagesDiv.innerHTML = '';
+
+        const imgListKeys = Object.keys(imageList);
+        Object.values(listData).forEach((_img, _imgIdx) => {
+            // 在.then中 _imgIdx 被共享问题 以及 点击目录时 序号和总列表对不上问题
+            let imgIdx = imgListKeys.indexOf(_img.name);
+       
+            createCanvas({
+                imgInfo: _img,
+                idx: imgIdx
+            }).then(res => {
+                const divBox = document.createElement("div");
+                divBox.id = `row${imgIdx}`;
+     
+                // 自动保存的数据
+                let reportssData;
+                if (localStorage.getItem('reportssData')) {
+                    let keys = Object.keys(imageList)[imgIdx];
+
+                    reportssData = JSON.parse(localStorage.getItem('reportssData'))[keys];
+                }
+
+                // 插入序号
+                // const noBox = document.createElement("div");
+                // noBox.className = "no_number";
+                // noBox.innerText = imgIdx + 1;
+
+                // divBox.appendChild(noBox);
+
+                // 插入图片
+                canvasDomList.push(res);
+                res.addEventListener('click', onCanvasClick);
+
+                const imgBox = document.createElement("div");
+                imgBox.appendChild(res);
+
+                const imgName = document.createElement("span");
+                imgDomText = _img?.imgName;
+
+                function escapeRegExp(str) {
+                    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // $& 表示匹配的子串
+                }
+                if (search) {
+                    const regex = new RegExp(`(${escapeRegExp(search)})`, "gi");
+                    imgDomText = imgDomText.replace(regex, '<b style="background:yellow">$1</b>')
+                }
+
+                imgName.innerHTML = imgDomText || '';
+                imgName.className = 'img_name';
+                imgBox.appendChild(imgName);
+
+                divBox.appendChild(imgBox);
+           
+                // 插入 图片真值
+                const resultBox = document.createElement('div');
+                resultBox.id = `result_box-${imgIdx}`;
+                resultBox.className = "result_box";
+                resultBox.className = "picturevalue_box";
+                picturevalue.forEach((_pictureradio, _pictureradioIdx) => {
+                    const pictureBox = document.createElement("div");
+                    const picturelabel = document.createElement("label");
+         
+                    const pictureradio = document.createElement("input");
+                    pictureradio.type = 'radio';
+                    pictureradio.name = `pictureradiotype${imgIdx}`;
+                    pictureradio.className = `radioItem`;
+                    pictureradio.setAttribute('canvasid', `canvas${imgIdx}`)
+                    pictureradio.setAttribute('imgname', imgDomText)
+                    pictureradio.setAttribute('rowData', imgIdx)
+                    // pictureradio.setAttribute('type', imgDomText)
+                    pictureradio.value = _pictureradio.value
+                    pictureradio.id = `pictureradiotype-${imgIdx}-${_pictureradioIdx}`;
+                    pictureradio.onchange = onPictureradioChange;
+
+                    if (truthDefaultValue) {
+                        pictureradio.checked = truthDefaultValue === String(_pictureradioIdx) ? true : false;
+                    } else if (reportssData) {
+                        pictureradio.checked = reportssData?.truth == String(_pictureradioIdx) ? true : false;
+                    }
+
+                    // if (reportssData) {
+                    //     pictureradio.checked = reportssData?.truth == String(_pictureradioIdx) ? true : false;
+                    // }
+
+                    pictureBox.appendChild(pictureradio);
+
+                    picturelabel.setAttribute("for", `pictureradiotype-${imgIdx}-${_pictureradioIdx}`);
+                    picturelabel.innerHTML = _pictureradio.label;
+                    pictureBox.appendChild(picturelabel);
+                    resultBox.appendChild(pictureBox);
+                })
+
+                divBox.appendChild(resultBox);
+
+                // 插入归因分析
+                // OK
+                const radioOKForm = document.createElement("div");
+                radioOKForm.id = `divOK-${imgIdx}`;
+                radioOKForm.className = "radio_box";
+                if (truthDefaultValue) {
+                    radioOKForm.style.display = truthDefaultValue == 1 ? 'block' : 'none';
+                } else {
+                    if (reportssData?.truth != 1) {
+                        radioOKForm.style.display = 'none';
+                    }
+                    if (!reportssData?.truth && reportssData?.truth != 0) {
+                        radioOKForm.style.display = 'block';
+                    }
+                }
+
+                imgRadioOption.forEach((_radio, _radioIdx) => {
+                    const radioBox = document.createElement("div");
+                    radioBox.id = `radioBoxOk-${imgIdx}`;
+                    const label = document.createElement("label");
+
+                    const radio = document.createElement("input");
+                    radio.type = 'radio';
+                    // radio.name = `radioType${imgIdx}`;
+                    radio.name = `radioOK${imgIdx}`;
+                    radio.value = _radio.value;
+                    radio.className='resonRadio'+imgIdx
+                    radio.setAttribute('canvasid', `canvas${imgIdx}`)
+                    radio.setAttribute('imgname', imgDomText)
+                    radio.id = `radioOK-${imgIdx}-${_radioIdx}`;
+                    radio.onchange = onRadioChange;
+
+                    if (reportssData) {
+                        radio.checked = reportssData?.ascribeOK == String(_radioIdx) ? true : false;
+                    }
+
+                    radioBox.appendChild(radio);
+
+                    label.setAttribute("for", `radioOK-${imgIdx}-${_radioIdx}`);
+
+                    label.innerHTML = _radio.label;
+                    radioBox.appendChild(label);
+                    radioOKForm.appendChild(radioBox);
+
+                    // 插入允收缺陷选择框
+                    if (reportssData?.ascribeOK == '0' && _radioIdx == 0) {
+                        const selectBox = document.createElement('select');
+                        selectBox.id = `result-${imgIdx}-0`;
+                        selectBox.onchange = (event) => onResultSelectChange(event, `radioOK-${imgIdx}-${_radioIdx}`);
+                        resultSelectOption.forEach(item => {
+                            selectBox.options.add(new Option(item.label, item.value));
+                        });
+                        if (reportssData.acceptableSelect) {
+                            selectBox.value = reportssData.acceptableSelect;
+                        }
+                        selectBox.style.width = '100px';
+                        selectBox.style.height = '20px';
+                        selectBox.style.marginLeft = '10px';
+                        radioBox.appendChild(selectBox);
+                    }
+
+                    // 插入其它输入框
+                    if (reportssData?.ascribeOK == '5' && _radioIdx == 5) {
+                        const inputBox = document.createElement('input');
+                        inputBox.id = `inputOK-${imgIdx}-5`;
+                        inputBox.oninput = onOtherOKChange;
+                        if (reportssData.ascribeOKOther) {
+                            inputBox.value = reportssData.ascribeOKOther;
+                        }
+                        radioBox.appendChild(inputBox);
+                    }
+                });
+
+                // NG
+                const radioNGForm = document.createElement("div");
+                radioNGForm.id = `divNG-${imgIdx}`;
+                radioNGForm.className = "radio_box";
+                if (truthDefaultValue) {
+                    radioNGForm.style.display = truthDefaultValue == 0 ? 'block' : 'none';
+                } else {
+                    if (reportssData?.truth != 0) {
+                        radioNGForm.style.display = 'none';
+                    }
+                }
+
+
+                ngRadioOption.forEach((_radio, _radioIdx) => {
+                    const radioBox = document.createElement("div");
+                    radioBox.id = `radioBoxNG-${imgIdx}`;
+                    const label = document.createElement("label");
+
+                    const radio = document.createElement("input");
+                    radio.type = 'radio';
+                    radio.name = `radioNG${imgIdx}`;
+                    radio.className='resonRadio'+imgIdx
+                    radio.value = _radio.value;
+                    radio.id = `radioNG-${imgIdx}-${_radioIdx}`;
+                    radio.onchange = onNGRadioChange
+                    radioBox.appendChild(radio);
+
+                    if (reportssData) {
+                        radio.checked = reportssData?.ascribeNG == String(_radioIdx) ? true : false;
+                    }
+
+                    label.setAttribute("for", `radioNG-${imgIdx}-${_radioIdx}`);
+
+                    label.innerHTML = _radio.label;
+                    radioBox.appendChild(label);
+                    radioNGForm.appendChild(radioBox);
+
+                    // 插入后处理问题选择框
+                    if (reportssData?.ascribeNG == '0' && _radioIdx == 0) {
+                        const selectBox = document.createElement('select');
+                        selectBox.id = `resultNG-${imgIdx}-0`;
+                        selectBox.onchange = (event) => onQuestionSelectChange(event, `radioNG-${imgIdx}-${_radioIdx}`);
+                        resultSelectOption.forEach(item => {
+                            selectBox.options.add(new Option(item.label, item.value));
+                        });
+                        if (reportssData.questionSelect) {
+                            selectBox.value = reportssData.questionSelect;
+                        }
+                        selectBox.style.width = '100px';
+                        selectBox.style.height = '20px';
+                        selectBox.style.marginLeft = '10px';
+                        radioBox.appendChild(selectBox);
+                    }
+
+                    // 插入其它输入框
+                    if (reportssData?.ascribeNG == '3' && _radioIdx == 3) {
+                        const inputBox = document.createElement('input');
+                        inputBox.id = `inputOK-${imgIdx}-5`;
+                        inputBox.oninput = onOtherNGChange;
+                        if (reportssData.ascribeNGOther) {
+                            inputBox.value = reportssData.ascribeNGOther;
+                        }
+                        radioBox.appendChild(inputBox);
+                    }
+                });
+
+                // 未知
+                const unknownForm = document.createElement("div");
+                unknownForm.id = `divUnknow-${imgIdx}`;
+                unknownForm.className = "radio_box";
+                if (truthDefaultValue) {
+                    unknownForm.style.display = truthDefaultValue == 2 ? 'block' : 'none';
+                } else {
+                    if (reportssData?.truth != 2) {
+                        unknownForm.style.display = 'none';
+                    }
+                }
+
+
+                const unknowBox = document.createElement("div");
+                unknowBox.id = `unknowBox-${imgIdx}`;
+                const label = document.createElement("label");
+                label.innerHTML = '其它';
+                const unknowInput = document.createElement("input");
+
+                unknowBox.appendChild(label);
+                unknowBox.appendChild(unknowInput);
+                unknownForm.append(unknowBox);
+
+                divBox.appendChild(radioOKForm);
+                divBox.appendChild(radioNGForm);
+                divBox.appendChild(unknownForm);
+                imagesDiv.appendChild(divBox);
+
+                backgroundMask({
+                    visible: false
+                });
+            });
+
+
+        })
+    }
+
+    // 导出图片
+    function exportCanvasToImage(canvas) {
+        // 创建新的image元素
+        const img = new Image();
+        // 将canvas的dataURL赋值给image元素
+        img.src = canvas.toDataURL();
+        // 返回image元素
+        return img;
+    }
+
+    // 保存 JSON 文件
+    function handleSave() {
+        let reportssData = JSON.parse(localStorage.getItem('reportssData'))
+        let listData = dataList
+        let keys = Object.keys(reportssData)
+        let saveDataList = []
+        if (keys.length > 0) {
+            keys.map(item => {
+                let currentData = reportssData[item]
+                let dataItem = listData[item]
+                if (!dataItem) return
+                let newItem = {
+                    //获取真值
+                    truth: currentData.truth,
+                    // 归因分析
+                    ascribeOK: currentData.ascribeOK,
+                    ascribeNG: currentData.ascribeNG,
+                    // 获取图片名称
+                    imgName: dataItem?.imgName || dataItem?.imagePath,
+                    // 获取图片中的值
+                    label: dataItem.jsonData.shapes[0].label,
+                }
+                saveDataList.push({ [item]: newItem })
+            })
+            //
+            // const fs = require('fs');
+            // fs.writeFile('2023-03-20.json', JSON.stringify(saveDataList), { encoding: 'utf8' });
+
+            // 方式1：  引入第三方js库
+            // var blob = new Blob([jsonFormatData], { type: "text/plain;charset=utf-8" });
+            // saveAs(blob, fileSaveName);
+
+            // button.onclick = () => {
+            //     // 要保存的字符串, 需要先将数据转成字符串
+            //     const stringData = "文件内JSON字符串"
+            //     // dada 表示要转换的字符串数据，type 表示要转换的数据格式
+            //     const blob = new Blob([stringData], {
+            //         type: 'application/json'
+            //     })
+            //     // 根据 blob生成 url链接
+            //     const objectURL = URL.createObjectURL(blob)
+
+            //     // 创建一个 a 标签Tag
+            //     const aTag = document.createElement('a')
+            //     // 设置文件的下载地址
+            //     aTag.href = objectURL
+            //     // 设置保存后的文件名称
+            //     aTag.download = "JSON文件名.json";
+            //     // 给 a 标签添加点击事件
+            //     aTag.click()
+            //     // 释放一个之前已经存在的、通过调用 URL.createObjectURL() 创建的 URL 对象。
+            //     // 当你结束使用某个 URL 对象之后，应该通过调用这个方法来让浏览器知道不用在内存中继续保留对这个文件的引用了。
+            //     URL.revokeObjectURL(objectURL)
+            // }
+
+            // 将保存的数据进行json化
+            let jsonFormatData = JSON.stringify(saveDataList)
+            let fileSaveName = '2023-03-20.json'
+
+            // 方式2：
+            var a = document.createElement("a");
+            var file = new Blob([jsonFormatData], { type: 'text/plain' });
+            a.href = URL.createObjectURL(file);
+            a.download = fileSaveName;
+            a.click();
+        }
+    }
+
+    // 导出
+    function handleExport() {
+        backgroundMask({
+            title: '导出中...',
+            visible: true
+        });
+        let listData = [];
+        if (filterType === 'result_ng') {
+            listData = imageNgFilesList;
+        } else if (filterType === 'result_ok') {
+            listData = imageOkFilesList;
+        } else {
+            listData = imageList;
+        }
+
+        let imagesList = {};
+
+        // const imagesList = {
+        //     folder1: [
+        //         { name: "image1.jpg", data: images[0].split('data:image/jpeg;base64,')[1]},
+        //         { name: "image2.jpg", data: images[1].split('data:image/jpeg;base64,')[1]},
+        //     ],
+        //     folder2: [
+        //         { name: "image3.jpg", data: images[2].split('data:image/jpeg;base64,')[1]},
+        //         { name: "image4.jpg", data: images[3].split('data:image/jpeg;base64,')[1]},
+        //     ],
+        // };
+
+        Object.values(listData).forEach((_images, _imagesIdx) => {
+            let noCheckNum = 0;
+
+            imgRadioOption.forEach((_radio, _radioIdx) => {
+                // radioType 需要先判断是OK 还是 NG
+                const radioValue = document.querySelector(`#radioType-${_imagesIdx}-${_radioIdx}`);
+                const selectValue = document.querySelector(`#result-${_imagesIdx}-0`)
+                if (radioValue.checked) {
+                    if (imagesList[radioValue.value]) {
+                        if (radioValue.value === '允收') {
+                            if (selectValue.value === '其它') {
+                                if (selectValue.value === '其它') {
+                                    const inputBox = document.querySelector(`#input-${_imagesIdx}-${_radioIdx}`);
+                                    let inputValue = inputBox.value || '其它';
+                                    if (imagesList[`允收-${inputValue}`]) {
+                                        imagesList[`允收-${inputValue}`].push({
+                                            name: imageFileList[_imagesIdx].name || '',
+                                            data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                            // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                                        });
+                                    } else {
+                                        imagesList[`允收-${inputValue}`] = [({
+                                            name: imageFileList[_imagesIdx].name || '',
+                                            data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                            // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                                        })];
+                                    }
+                                    return;
+                                }
+                            }
+                            if (imagesList[`允收-${selectValue.value}`]) {
+                                imagesList[`允收-${selectValue.value}`].push({
+                                    name: imageFileList[_imagesIdx].name || '',
+                                    data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                });
+
+                            } else {
+                                imagesList[`允收-${selectValue.value}`] = [{
+                                    name: imageFileList[_imagesIdx].name || '',
+                                    data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                }];
+                            }
+                            return;
+                        }
+                        if (radioValue.value === '其它') {
+                            const inputBox = document.querySelector(`#input-${_imagesIdx}-${_radioIdx}`);
+                            let inputValue = inputBox.value || '其它';
+                            if (imagesList[inputValue]) {
+                                imagesList[inputValue].push({
+                                    name: imageFileList[_imagesIdx].name || '',
+                                    data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                    // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                                });
+                            } else {
+                                imagesList[inputValue] = [({
+                                    name: imageFileList[_imagesIdx].name || '',
+                                    data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                    // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                                })];
+                            }
+                            return;
+                        }
+                        imagesList[radioValue.value].push({
+                            name: imageFileList[_imagesIdx].name || '',
+                            data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                            // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                        })
+                    } else {
+                        if (radioValue.value === '允收') {
+                            if (selectValue.value === '其它') {
+                                const inputBox = document.querySelector(`#input-${_imagesIdx}-${_radioIdx}`);
+                                let inputValue = inputBox.value || '其它';
+                                if (imagesList[`允收-${inputValue}`]) {
+                                    imagesList[`允收-${inputValue}`].push({
+                                        name: imageFileList[_imagesIdx].name || '',
+                                        data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                        // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                                    });
+                                } else {
+                                    imagesList[`允收-${inputValue}`] = [({
+                                        name: imageFileList[_imagesIdx].name || '',
+                                        data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                        // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                                    })];
+                                }
+                                return;
+                            }
+                            if (imagesList[`允收-${selectValue.value}`]) {
+                                imagesList[`允收-${selectValue.value}`].push({
+                                    name: imageFileList[_imagesIdx].name || '',
+                                    data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                });
+
+                            } else {
+                                imagesList[`允收-${selectValue.value}`] = [{
+                                    name: imageFileList[_imagesIdx].name || '',
+                                    data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                }];
+                            }
+
+                            return;
+
+                        }
+                        if (radioValue.value === '其它') {
+                            const inputBox = document.querySelector(`#input-${_imagesIdx}-${_radioIdx}`);
+                            let inputValue = inputBox.value || '其它';
+                            if (imagesList[inputValue]) {
+                                imagesList[inputValue].push({
+                                    name: imageFileList[_imagesIdx].name || '',
+                                    data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                    // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                                });
+                            } else {
+                                imagesList[inputValue] = [({
+                                    name: imageFileList[_imagesIdx].name || '',
+                                    data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                                    // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                                })];
+                            }
+                        }
+                        imagesList[radioValue.value] = [{
+                            name: imageFileList[_imagesIdx].name || '',
+                            data: _images.imgBase.split('data:image/jpeg;base64,')[1]
+                            // data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+                        }]
+                    }
+                } else {
+                    noCheckNum++
+                }
+            });
+
+            // 未选择 默认导出到其它
+            // if (noCheckNum === imgRadioOption.length) {
+            //     if (imagesList['其它']) {
+            //         imagesList['其它'].push({
+            //             name: imageFileList[_imagesIdx].name || '',
+            //             data: _images.split('data:image/jpeg;base64,')[1]
+            //             data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+            //         });
+            //     } else {
+            //         imagesList['其它'] = [{
+            //             name: imageFileList[_imagesIdx].name || '',
+            //             data: _images.split('data:image/jpeg;base64,')[1]
+            //           data: exportCanvasToImage(canvasDomList[_imagesIdx]).src.split('data:image/png;base64,')[1]
+            //         }]
+            //     }
+            // }
+        })
+
+        // 创建一个新的 ZIP 包
+        const zip = new JSZip();
+
+        // 遍历每个文件夹并向 ZIP 包中添加相应的文件夹和文件
+        for (const folderName in imagesList) {
+            if (imagesList.hasOwnProperty(folderName)) {
+                // 创建一个新的文件夹
+                const folder = zip.folder(folderName);
+
+                // 遍历该文件夹中的每个图片，并向该文件夹中添加相应的文件
+                imagesList[folderName].forEach((image) => {
+                    // 将 base64 编码的数据解码为二进制数据
+                    const binaryData = atob(image.data);
+                    // 创建一个新的 Blob 对象并将二进制数据写入其中
+                    const blob = new Blob([new Uint8Array([...binaryData].map((c) => c.charCodeAt(0)))], { type: "image/jpeg" });
+
+                    // 向文件夹中添加相应的文件
+                    folder.file(image.name, blob);
+                    // 对应json
+                    const jsonFile = jsonFileList.find(_json => _json.name.replace(/\.[^.]+$/, "") === image.name.replace(/\.[^.]+$/, "")) || {};
+                    folder.file(jsonFile.name, jsonFile);
+                });
+            }
+        }
+
+        // 生成 ZIP 文件并将其下载到本地
+        zip.generateAsync({ type: "blob" }).then((blob) => {
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "images.zip";
+            link.click();
+            backgroundMask({
+                visible: false
+            });
+        });
+    }
+
+    imageModal.addEventListener('click', (event) => {
+        if (!markFlag) {
+            imageModal.style.display = 'none';
+            const modalCenter = document.querySelector('#image-modal-content').children[0];
+            modalCenter?.remove();
+        }
+
+        if (event.target.className != 'content_box' && event.target.localName !== 'input' && event.target.localName !== 'label') {
+            trueContentModal.style.display = 'none';
+            renderImages(imageList);
+            const inputElement = document.getElementById("file_input");
+            inputElement.value = "";
+        }
+    });
+
+    // trueContentModal.addEventListener('click', (event) => {
+    //     if (!markFlag) {
+    //         imageModal.style.display = 'none';
+    //         const modalCenter = document.querySelector('#image-modal-content').children[0];
+    //         modalCenter?.remove();
+    //     }
+
+    //     if (event.target.className != 'content_box' && event.target.localName !== 'input' && event.target.localName !== 'label') {
+    //         trueContentModal.style.display = 'none';
+    //         renderImages(imageList);
+    //         const inputElement = document.getElementById("file_input");
+    //         inputElement.value = "";
+    //     }
+    // });
+
+    window.addEventListener('keydown', function (event) {
+        if (!markFlag && (event.key === "Escape" || event.keyCode === 27)) {
+            imageModal.style.display = 'none';
+            const modalCenter = document.querySelector('#image-modal-content').children[0];
+            modalCenter.remove();
+        }
+    });
+
+</script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.6.0/jszip.min.js"></script> -->
+<script src="https://cdn.staticfile.org/jszip/3.10.1/jszip.min.js"></script>

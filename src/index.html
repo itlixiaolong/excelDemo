@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@1.13.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/FileSaver.js/2.0.5/FileSaver.js"></script>
+  </head>
+  <body>
+    <button onclick="excelExport()">点击下载</button>
+    <script>
+      //   const workbook = new ExcelJS.Workbook();
+      //   workbook.creator = 'Me';
+      //   workbook.lastModifiedBy = 'Her';
+      //   workbook.created = new Date(1985, 8, 30);
+      //   workbook.modified = new Date();
+      //   workbook.lastPrinted = new Date(2016, 9, 27);
+      //   const sheet = workbook.addWorksheet('My Sheet');
+      //   const sheet2 = workbook.addWorksheet('My Sheet2');
+      //   // 通过 base64  将图像添加到工作簿
+      //   const myBase64Image = 'data:image/png;base64,iVBORw0KG...';
+      //   const imageId2 = workbook.addImage({
+      //     base64: myBase64Image,
+      //     extension: 'png',
+      //   });
+      const imgData = `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAACxLAAAsSwGlPZapAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAVCSURBVHgB7ZtPcts2FMY/ULImS8208nRX9QR2TmD5Bu62YyfOCeqewPYJYp8gaurpts4JrJyg8gnK7lK7Cy0zsSTkPUpMCJBSABAUqRn8ZjQjQRL/fHx4AN57AAKBQCAQCAQCgYA9AjXQ+0Xuo40DSOwLgX1q6tL7PtQri6VETO33iPAPpnj/+KcYY8NsTKDvj+WATnZEZ3wpWBA3YgmMMMP1psSqXKBEGIFzOtEAPhEYk1hXj2/F76iQygSqTJg88acWDidDEaMCvAvUPZXdHUnCzHG26jf05Cd04pEUGM3n+Hc2xRjPMKGbnHw5xif0ZYSuiLAnJAb0n8G6rsnW9NTCZXoMX3gViG6s35nhjt72i74npzuiG7mctjF2uZHvjuVRi3wY2JcV492avAnUO6WRicRZ8ZRvoxZ+++Dpwn+gBzGf4gILsXQmcoZDX07ci0C9F/IldYNhwVfxXOLV/zdihApgPxcJvEGBxVL3PfXhwEsLxJYjZvhbb6fudP3UxoVvn6CT+CuyJhoQftW/I0t6XtaSSgnEPmeHxMl1K4nLhxtxgQ2yeyy5y51rzRPySc/L+CRngfjJdRaW01e+qEGclBUixUuRnCw5giM8lKNB4jDJuekatGa28nM44mRBvJYSLdXvsM95vBFnaAC9Y3ml+yQaLA5dBgsnCyJx/tKaYnbIaAjLa4mzbUK4WZG1BfVO5Cn96U22zcdosXtCNpjh4Q9RagBZTgHusm0uVmRvQTI3nA7rCEN8CxYiWflncLEiK4G6POdZxG++HqCVc4rNgWbv2Y+8cGbLggVtmx/ThOws2ynp7Ttfy4eyXaqIx6EYk0sYZSMKYrGOG5kew8qC6BYO1AbVFzURqQ37onj9thJjgbh7QZ33TP57K96h4XDkgMMrmaZuEvI1xFig9pMa+CJTfQ+P8CiWfcETPIPWnTWNbgPDv5sLRKbZVxrm5v24dubqw6RA3B4MMfdBQj3ojGLC2BIo9BGrDfDfxXQLopBqpWEMn+y0tYcpzLMq5hak5a2aODlcxUfkHmYFAm0xBaGOIJAvnAXigBm2hDLXajOKxdmPzz5iawRCPqgfwxBjgaQ2asmO+VyibtpT9WEmRRGGmA/zwL3SMMNP2Bby8557GGIsEAWbxto/B9gWInWRHVVhQdMddWlB65uDbXHUegEFPewRDDEWiOYSuVUx9W3jKXtdcD5fy9vFNpNcu2FeQknlugbCN0lB/GcEC6wEIgu6VU5OpsvZVTQUvrZIqwShBMM1LLASqCgQTtnV12gonLNXGmigsV1DWs+kZT5zeWQbCN8Eywo3pXtRHOgKlrhlVk/knTYylMp/+2ZF3UBMiQHruZvTWkx6zn/7pqhugNJTh3DASaDEF0nV2ZFFne2+kLWLxNeg10fytbqmp5xX80X5b3KCF3WKlJxb5moEStUNOAvE/obNVurRuppEWiVOtCjqdPaN5UvwCkphmKrKcnXWlR1LGjg4u4oS+CniLKj4WBLTxOznquLXa4s4Z3hF5x2iJP7KgDlb2SouAyZrGi6tKYYHlud6XVTFn3R56lZlLSfFa8FAUr+8ppAcvFSh9dzDjbiFJdyVeHH8je0Nic/50MRC8pR1Zbkp2a0IFKm85xzbUwdxdisC5Wq6nTb2afb7o9FWhIrKjr0LlLKsn+ZSvT4qJN3eUFWxemUCpbAD56o0vfCqLFULk1K5QCnJdCBKCrA4/NmHA4kDJh/GYZeqhUnZmEBZvmzJnFPgX2BPLATraz/jLZkT3jiXvGrakhkIBAKBQCAQCARc+AyeFy8iOg8QUwAAAABJRU5ErkJggg==`
+      const excelExport = async () => {
+        const workbook = new ExcelJS.Workbook();
+        workbook.creator = 'Me';
+        workbook.lastModifiedBy = 'Her';
+        workbook.created = new Date(1985, 8, 30);
+        workbook.modified = new Date();
+        workbook.lastPrinted = new Date(2016, 9, 27);
+
+        const worksheet = workbook.addWorksheet('sheet1');
+        const worksheet2 = workbook.addWorksheet('sheet2');
+        const myBase64Image = 'data:image/png;base64,iVBORw0KG...';
+        const imageId2 = workbook.addImage({
+          base64: imgData,
+          extension: 'png',
+        });
+        console.log('>>>',imageId2);
+
+        worksheet.columns = [
+          { header: '类型', key: 'id', width: 20 },
+          { header: '数量', key: 'name', width: 20 },
+          { header: '缺陷', key: 'DOB', width: 20 },
+          { header: '占比', key: 'DOB', width: 20 },
+          { header: '归因', key: 'DOB', width: 20 },
+          { header: '数量', key: 'DOB', width: 20 },
+          { header: '图品名', key: 'DOB', width: 20 },
+          { header: '示例图', key: 'DOB', width: 200 },
+        ];
+
+        const data = [
+          [1, 'electron', 'DOB', '1223', 'electron', 'DOB', '1223', '图片'],
+        ];
+        worksheet.addRows(data);
+        const rows = worksheet.getRow(2)
+        rows.height = 100;
+        // rows.forEach(row => {
+        //   row.height = 100;
+        // });
+        worksheet.addImage(imageId2, {
+          tl: { col: 7.5, row: 1.5},
+          ext: { width: 100, height: 100 },
+        });
+
+        // await workbook.xlsx.writeFile('TEST');
+        const fileName = 'qqq';
+        workbook.xlsx.writeBuffer().then((buffer) => {
+          window.saveAs(
+            new Blob([buffer], { type: 'application/octet-stream' }),
+            `${fileName || 'excel'}.xlsx`
+          );
+        });
+      };
+    </script>
+  </body>
+</html>

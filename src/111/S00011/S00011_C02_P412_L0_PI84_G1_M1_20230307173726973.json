@@ -1,0 +1,26 @@
+{
+  "version": "4.5.9",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "YS-0.7970430850982666-283",
+      "points": [
+        [
+          1183.0,
+          599.0
+        ],
+        [
+          1200.0,
+          616.0
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "S00011_C02_P412_L0_PI84_G1_M1_20230307173726973.jpg",
+  "imageData": null,
+  "imageHeight": 2048,
+  "imageWidth": 2448
+}
